@@ -1,1 +1,45 @@
-The recommended way to build and run this project is using [GNOME Builder](https://apps.gnome.org/Builder/). Select the default manifest file (`com.wittara.studio.json`) and click the `Run` button. Please check out [our YouTube video](https://youtu.be/i1sMPj1gGf8) for a visual walkthrough.
+# Linux
+
+The recommended way to build and run this project is using [GNOME Builder](https://apps.gnome.org/Builder/). Select the default manifest file (`com.wittara.studio.json`) and click the `Run` button. Check out [our YouTube video](https://youtu.be/i1sMPj1gGf8) for a visual walkthrough.
+
+# Windows
+
+TODO
+
+<!--
+1) Follow the GTK installation guide from [the official documentation](https://www.gtk.org/docs/installations/windows/#using-gtk-from-msys2-packages).
+2) Clone the repository and go to the project directory.
+3) Install all dependencies:
+
+```sh
+$ pacman -S mingw-w64-ucrt-x86_64-libadwaita \
+            mingw-w64-ucrt-x86_64-cmake \
+            mingw-w64-ucrt-x86_64-ninja \
+            mingw-w64-ucrt-x86_64-rust \
+            mingw-w64-ucrt-x86_64-python-maturin
+$ python -m venv --system-site-packages .pyvenv
+$ source .pyvenv/bin/activate
+$ python -m pip install -r build-aux/requirements.txt
+```
+
+4) Run it as a normal Python script:
+
+```sh
+$ source .pyvenv/bin/activate
+$ python src/witt-data-studio.in
+```
+
+Note that the `requirements.txt` may not up-to-date. In that case, please install them manually one-by-one. You may also encounter frustrating situation when building them from source. Please consider to install them globally when they're available. For example:
+
+```sh
+$ pacman -S mingw-w64-ucrt-x86_64-duckdb \
+            mingw-w64-ucrt-x86_64-python-numpy \
+            mingw-w64-ucrt-x86_64-python-polars \
+            mingw-w64-ucrt-x86_64-python-polars-runtime-64 \
+            mingw-w64-ucrt-x86_64-python-pyarrow \
+            mingw-w64-ucrt-x86_64-python-fastexcel \
+            mingw-w64-ucrt-x86_64-python-keyring \
+            mingw-w64-ucrt-x86_64-python-dateutil
+$ pip install pykdtree witt-strutil
+```
+-->

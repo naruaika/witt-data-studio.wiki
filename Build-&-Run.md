@@ -4,9 +4,6 @@ The recommended way to build and run this project is using [GNOME Builder](https
 
 # Windows
 
-TODO
-
-<!--
 1) Follow the GTK installation guide from [the official documentation](https://www.gtk.org/docs/installations/windows/#using-gtk-from-msys2-packages).
 2) Clone the repository and go to the project directory.
 3) Install all dependencies:
@@ -16,17 +13,21 @@ $ pacman -S mingw-w64-ucrt-x86_64-libadwaita \
             mingw-w64-ucrt-x86_64-cmake \
             mingw-w64-ucrt-x86_64-ninja \
             mingw-w64-ucrt-x86_64-rust \
-            mingw-w64-ucrt-x86_64-python-maturin
+            mingw-w64-ucrt-x86_64-python-maturin \
+            mingw-w64-ucrt-x86_64-meson \
+            mingw-w64-ucrt-x86_64-desktop-file-utils
 $ python -m venv --system-site-packages .pyvenv
 $ source .pyvenv/bin/activate
 $ python -m pip install -r build-aux/requirements.txt
 ```
 
-4) Run it as a normal Python script:
+4) Build with `meson` and run the generated script:
 
 ```sh
 $ source .pyvenv/bin/activate
-$ python src/witt-data-studio.in
+$ make setup
+$ make install
+$ make run
 ```
 
 Note that the `requirements.txt` may not up-to-date. In that case, please install them manually one-by-one. You may also encounter frustrating situation when building them from source. Please consider to install them globally when they're available. For example:
@@ -42,4 +43,5 @@ $ pacman -S mingw-w64-ucrt-x86_64-duckdb \
             mingw-w64-ucrt-x86_64-python-dateutil
 $ pip install pykdtree witt-strutil
 ```
--->
+
+Note that the font rendering on Windows looks horrible. Currently no idea if we can fix it properly.

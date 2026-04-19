@@ -4,6 +4,52 @@ The recommended way to build and run this project is using [GNOME Builder](https
 
 # Windows
 
+Using WSLg,
+
+```sh
+$ git clone git@github.com:naruaika/witt-data-studio.git
+$ cd witt-data-studio
+
+$ sudo apt install libglib2.0-dev \
+                   libgtk-4-dev \
+                   libadwaita-1-dev \
+                   libgtksourceview-5-dev \
+                   libgirepository-2.0-dev
+$ sudo apt install build-essential \
+                   pkg-config \
+                   cmake \
+                   gettext \
+                   flatpak \
+                   flatpak-builder \
+                   meson
+$ flatpak remote-add --if-not-exists --user flathub https://flathub.org/repo/flathub.flatpakrepo
+$ flatpak install flathub org.gnome.Platform//50
+$ flatpak install flathub org.gnome.Sdk//50
+
+$ flatpak-builder build-dir build-aux/com.wittara.studio.json
+$ flatpak-builder --run build-dir build-aux/com.wittara.studio.json witt-data-studio
+```
+
+<!--
+In case you prefer to run it outside Flatpak:
+
+```sh
+$ sudo apt install python3-venv \
+                   python3-dev
+
+$ meson setup build-dir
+$ meson install -C build-dir
+$ python3 -m venv .pyenv
+$ source .pyenv/bin/activate
+$ python -m pip install -U -r build-aux/requirements.txt
+
+$ source .pyenv/bin/activate
+$ python /usr/local/bin/witt-data-studio
+```
+-->
+
+Otherwise,
+
 1) Follow the GTK installation guide from [the official documentation](https://www.gtk.org/docs/installations/windows/#using-gtk-from-msys2-packages).
 2) Clone [the repository](https://github.com/naruaika/witt-data-studio) and enter the project directory.
 3) Install all dependencies:
@@ -18,7 +64,7 @@ $ pacman -S mingw-w64-ucrt-x86_64-libadwaita \
             mingw-w64-ucrt-x86_64-desktop-file-utils
 $ python -m venv --system-site-packages .pyvenv
 $ source .pyvenv/bin/activate
-$ python -m pip install -r build-aux/requirements.txt
+$ python -m pip install -U -r build-aux/requirements.txt
 ```
 
 4) Build and run it:
@@ -30,7 +76,7 @@ $ make install
 $ make run
 ```
 
-Note that the `requirements.txt` may not up-to-date. In that case, please install them manually one-by-one. You may also encounter frustrating situation when building them from source. Please consider to install them globally when they're available. For example:
+You may also encounter frustrating situation when building some of them from source. Please consider to install binary-ready packages. For example:
 
 ```sh
 $ pacman -S mingw-w64-ucrt-x86_64-duckdb \
